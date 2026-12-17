@@ -79,12 +79,6 @@ git -c core.sshCommand="ssh -p 443 -o StrictHostKeyChecking=accept-new" push git
 
 3. 在 `source/_posts/` 找到生成的 `.md` 文件，建议文件头写成：
 
-   ````markdown
-   ---
-   title: "我的新文章"
-   date: 2026-12-17 20:00:00
-   categories: ["随笔"]
-   ---
 
    这里是正文，支持 **粗体**、*斜体*、~~删除线~~、引用和列表。
 
@@ -105,7 +99,6 @@ git -c core.sshCommand="ssh -p 443 -o StrictHostKeyChecking=accept-new" push git
    - [ ] 待办事项
 
    ![示例图片](/images/notes/my-image.png)
-   ````
 
 4. 图片放到 `source/images/notes/my-image.png`，正文写 `/images/notes/my-image.png`。不要使用 `C:/...` 本机路径。
 5. 本地检查：
@@ -149,7 +142,7 @@ git -c core.sshCommand="ssh -p 443 -o StrictHostKeyChecking=accept-new" push git
 
 打开仓库 → 确认分支为 `master` → 进入 `source/_posts/` → 点击文章文件 → 铅笔图标 → 编辑 → `Commit changes`。这会触发 Actions，但网页方式不方便预览和添加图片，日常写作更推荐本地方式。
 
----
+
 
 ## 1. 确认 Actions 文件位于 master
 
@@ -166,7 +159,7 @@ git -c core.sshCommand="ssh -p 443 -o StrictHostKeyChecking=accept-new" push git
 - 推送 `master` 分支
 - 在 Actions 页面手动点击 `Run workflow`
 
----
+
 
 ## 2. 将源码推送到 master
 
@@ -199,7 +192,7 @@ git pull origin master --rebase
 git push origin master
 ```
 
----
+
 
 ## 3. Actions 会自动完成
 
@@ -220,7 +213,7 @@ git push origin master
 
 本地不需要手动执行构建或复制文件。
 
----
+
 
 ## 4. 设置 GitHub Pages
 
@@ -244,7 +237,7 @@ Folder: /(root)
 https://lovemiaow.github.io/
 ```
 
----
+
 
 ## 5. 检查 Actions 是否成功
 
@@ -287,7 +280,7 @@ git commit -m "Fix missing Hexo theme and workflow"
 git push origin master
 ```
 
----
+
 
 ## 6. 以后更新文章
 
@@ -301,7 +294,7 @@ git push origin master
 
 推送完成后等待 Actions 完成，再访问正式域名验证。
 
----
+
 
 ## 7. 图片会不会上传
 
@@ -323,7 +316,6 @@ Actions 会把整个 `public/` 发布到 main，因此图片会随页面一起�
 
 仍保留原 CDN 链接的 4 张图片不会复制原图，但链接仍可正常访问。
 
----
 
 ## 8. 重要提醒
 
