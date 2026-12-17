@@ -18,7 +18,7 @@ noteServer-hexo/
 ├── themes/docute/
 │   ├── _config.yml              # 导航与主题配置
 │   ├── layout/                  # 页面模板
-│   ├── scripts/sidebar.js       # 根据分类生成侧边栏
+│   ├── scripts/sidebar.js       # 按文章日期年份生成侧边栏
 │   └── source/                  # 主题 CSS、JS、字体与背景脚本
 ├── tools/
 │   ├── migrate-lovemiaow.py     # loveMiaoW 文章迁移脚本
@@ -78,21 +78,19 @@ categories: ["随笔"]
 正文内容……
 ```
 
-`categories` 决定左侧目录。支持多级分类：
-
-```yaml
-categories: [技术, 前端]
-```
-
-目录会显示为：
+左侧目录根据文章 `date` 自动按年份分组，年份内按发布日期倒序，直接显示文章标题：
 
 ```text
-技术
-└── 前端
-    └── 文章标题
+2026
+├── 近几日的思考-穷极一生，我们应该追求什么
+├── 猫到中年
+└── 天堂旅行团
+2025
+├── 你笑起来好丑
+└── 大学生见面会
 ```
 
-当前已有分类为：事务、日记、随笔、C++。
+`categories` 仍会用于 Hexo 分类页，但不再决定侧边栏目录。
 
 ### 3.3 添加图片
 
@@ -280,7 +278,7 @@ https://cdn.busuanzi.cc/api.php
 - 仍使用原 CDN 的图片：4 张（迁移时源站下载失败）
 - 演示用示例文章：已移除
 - 文章日期：已恢复
-- 文章分类：事务、日记、随笔、C++
+- 侧边栏：按发布日期年份分组，年份内按时间倒序显示文章标题
 
 迁移清单：
 
@@ -292,7 +290,7 @@ tools/migration-manifest.json
 
 ### 侧边栏没有更新
 
-侧边栏根据文章 `categories` 自动生成。检查 front-matter 分类，然后重新执行 `npm run build`。
+侧边栏根据文章 `date` 自动生成。检查 front-matter 日期，然后重新执行 `npm run build`。
 
 ### 图片不显示
 

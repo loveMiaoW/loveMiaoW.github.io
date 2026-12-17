@@ -127,6 +127,25 @@ Deploy Hexo to GitHub Pages  ✓
 - 找不到主题：确认 `themes/docute/` 已提交到 master。
 - 找不到文章或图片：确认 `source/` 已提交到 master。
 - 构建命令失败：在本地先执行 `npm ci && npm run build` 复现。
+- 提示 `The docute theme could not be found`：master 缺少 `themes/docute/`，按下面命令补齐并强制提交。
+- 提示找不到 `package.json`：master 缺少 `package.json` 和 `package-lock.json`，需要一起提交。
+- 没有触发自动部署：确认 `.github/workflows/deploy.yml` 已提交到 master，且 Actions 页面存在 `Deploy Hexo to GitHub Pages`。
+
+### 补齐遗漏的源码文件
+
+在克隆的仓库目录执行，把本地项目中的主题、依赖清单和工作流重新复制进去：
+
+```bash
+git switch master
+cp -r "C:/Users/myGamepp/WorkBuddy/2026-12-13-13-19-17/noteServer-hexo/themes" .
+cp "C:/Users/myGamepp/WorkBuddy/2026-12-13-13-19-17/noteServer-hexo/package.json" .
+cp "C:/Users/myGamepp/WorkBuddy/2026-12-13-13-19-17/noteServer-hexo/package-lock.json" .
+cp -r "C:/Users/myGamepp/WorkBuddy/2026-12-13-13-19-17/noteServer-hexo/.github" .
+git add -f themes package.json package-lock.json .github
+git status
+git commit -m "Fix missing Hexo theme and workflow"
+git push origin master
+```
 
 ---
 

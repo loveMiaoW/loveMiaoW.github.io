@@ -1,37 +1,33 @@
 /* ==========================================================================
    生成 Docute 风格的侧边栏目录树
-   对齐 noteServer 的 mapDir：目录分组 + 文章叶子节点
-   Hexo 中用「多级分类」表达目录层级：categories: [技术, 前端]
+   按文章发布日期年份分组：2026 -> 2025 -> 2024 -> 2023 ...
+   年份内按发布日期倒序，直接显示文章标题，不显示月份或文件名时间前缀。
    ========================================================================== */
 
-/**
- * 递归构建分类树
- * @param {Array} categories 当前层级的分类集合
- * @returns {Array} 树节点 [{ title, link, children }]
- */
-function buildTree(categories) {
-  return categories.map(function (cat) {
-    var node = {
-      title: cat.name,
-      link: cat.path ? '/' + cat.path.replace(/^\//, '') : null,
-      children: []
-    };
-    // 分类下的文章
-    cat.posts.sort('-date').forEach(function (post) {
-      node.children.push({ title: post.title, link: '/' + post.path.replace(/^\//, ''), isPost: true });
-    });
-    // 子分类（Hexo 多级分类：subcat.parent === cat）
-    var subs = hexo.locals.get('categories').filter(function (c) {
-      return c.parent && c.parent.name === cat.name;
-    });
-    if (subs.length) node.children = node.children.concat(buildTree(subs));
-    return node;
-  });
-}
-
 hexo.extend.helper.register('docuteSidebar', function () {
-  var categories = hexo.locals.get('categories');
-  // 顶层分类：没有父分类
-  var roots = categories.filter(function (c) { return !c.parent; });
-  return buildTree(roots.toArray());
+  var posts = hexo.locals.get('posts').sort('-date');
+  var groups = Object.create(null);
+
+  posts.forEach(function (post) {
+    var year = '未分类';
+    if (post.date && typeof post.date.format === 'function') {
+      year = post.date.format('YYYY');
+    } else if (post.date) {
+      year = String(new Date(post.date).getFullYear());
+    }
+
+    if (!groups[year]) groups[year] = [];
+    groups[year].push({
+      title: post.title,
+      link: '/' + String(post.path || '').replace(/^\//, ''),
+      isPost: true
+    });
+  });
+
+  return Object.keys(groups).sort().reverse().map(function (year) {
+    return {
+      title: year,
+      children: groups[year]
+    };
+  });
 });
