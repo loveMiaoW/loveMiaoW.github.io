@@ -6,3 +6,24 @@ Command: git rev-parse --show-toplevel
 C:/Users/myGamepp/Documents/loveMiaoW.github.io
 
 Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pu.bat', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "add pu.bat file"
+[master 87c16e8] add pu.bat file
+ 2 files changed, 65 insertions(+)
+ create mode 100644 log.txt
+ create mode 100644 pu.bat
+
+Command: git push
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+   b7dce4d..87c16e8  master -> master
+[2026/12/17 周四 20:36:52.37] All commands completed successfully.
+
+========================================
+[2026/12/17 周四 20:38:03.79] Start publishing. Message: move name pu.bat publish.bat
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
