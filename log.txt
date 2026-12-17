@@ -49,3 +49,23 @@ From https://github.com/loveMiaoW/loveMiaoW.github.io
  * branch            master     -> FETCH_HEAD
 Already up to date.
 Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'auto-publish-task.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'auto-publish.bat', LF will be replaced by CRLF the next time Git touches it
+Command: git commit -m "Auto publish 2026/12/17 周四 20:43:27.70"
+[master 4a9b799] Auto publish 2026/12/17 鍛ㄥ洓 20:43:27.70
+ 3 files changed, 119 insertions(+)
+ create mode 100644 auto-publish-task.xml
+ create mode 100644 auto-publish.bat
+Command: git -c core.sshCommand="ssh -p 443 -o BatchMode=yes -o StrictHostKeyChecking=accept-new" push origin HEAD:master
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+   535073d..4a9b799  HEAD -> master
+[2026/12/17 周四 20:43:30.24] Auto publish completed.
+
+========================================
+[2026/12/17 周四 20:45:27.85] Start publishing. Message: del ai make use md
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
