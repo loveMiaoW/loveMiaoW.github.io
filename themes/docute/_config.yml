@@ -1,12 +1,14 @@
 # Docute 风格主题配置（对齐 noteServer 页面）
-title: LOVEMIAOW的笔记本
+title: MrLiu的笔记本
 # 顶部导航
 nav:
   - title: 首页
     link: /
+  - title: 超炫酷的页面
+    link: https://mrliuyanxiang.github.io/windex
   - title: 归档
     link: /archives/
-  - title: github
+  - title: GitHub
     link: https://github.com/loveMiaoW
 # 侧边栏是否默认展开全部分组
 sidebar_collapse: true
