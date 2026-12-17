@@ -33,7 +33,8 @@ jobs:
         run: npm ci
 
       - name: Set production URL
-        run: sed -i 's|^url:.*|url: https://lovemiaow.github.io|' _config.yml
+        run: |
+          sed -i 's|^url:.*|url: https://lovemiaow.github.io|' _config.yml
 
       - name: Build Hexo site
         run: npm run build
