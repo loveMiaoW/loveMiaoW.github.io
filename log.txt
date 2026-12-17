@@ -69,3 +69,25 @@ Command: git rev-parse --show-toplevel
 C:/Users/myGamepp/Documents/loveMiaoW.github.io
 
 Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "del ai make use md"
+[master e4ddae2] del ai make use md
+ 5 files changed, 20 insertions(+), 626 deletions(-)
+ delete mode 100644 DEPLOY-ACTIONS.md
+ delete mode 100644 DEPLOY.md
+ delete mode 100644 auto-publish-task.xml
+ delete mode 100644 auto-publish.bat
+
+Command: git push
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+   4a9b799..e4ddae2  master -> master
+[2026/12/17 周四 20:45:30.98] All commands completed successfully.
+
+========================================
+[2026/12/17 周四 20:52:19.85] Start publishing. Message: 修改文章命名格式
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
