@@ -1,0 +1,24 @@
+<% var posts = page.posts || []; %>
+<% var groups = {}; %>
+<% posts.each(function (post) { %>
+  <% var year = post.date ? post.date.year() : '未知年份'; %>
+  <% groups[year] = groups[year] || []; %>
+  <% groups[year].push(post); %>
+<% }); %>
+<h1><%= page.title || '归档' %></h1>
+<% Object.keys(groups).sort().reverse().forEach(function (year) { %>
+  <section class="archive-year">
+    <h2><%= year %></h2>
+    <ul class="post-list archive-list">
+      <% groups[year].forEach(function (post) { %>
+        <% var d = post.date; %>
+        <% var prefix = theme.sidebar_date_prefix && d ? (d.format('MMDD') + '_') : ''; %>
+        <li>
+          <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+          <a href="<%= url_for(post.path) %>"><%= prefix + post.title %></a>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+<% }); %>
+<%- paginator({ prev_text: '上一页', next_text: '下一页' }) %>
