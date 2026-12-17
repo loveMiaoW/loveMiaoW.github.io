@@ -1,0 +1,50 @@
+# Hexo 配置 —— 对齐 noteServer (Docute) 外观
+title: LOVEMIAOW的笔记本
+subtitle: MrLiu的笔记本
+description: 这里是MrLiu的笔记本，左侧（移动端在左上角）是我的笔记，持续更新...
+author: MrLiu
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: http://localhost:4000
+root: /
+
+# 目录结构
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render: []
+
+# 写作
+new_post_name: :title.md
+default_layout: post
+auto_spacing: false
+titlecase: false
+external_link: true
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+
+# 日期/时间格式
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+
+# 分页
+per_page: 10
+pagination_dir: page
+
+# 扩展
+theme: docute
+
+# 主题配置见 themes/docute/_config.yml

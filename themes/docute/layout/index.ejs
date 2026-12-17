@@ -1,0 +1,16 @@
+<%#
+  首页：对齐 noteServer —— 直接展示欢迎页内容
+  从 pages 中取 layout 为 welcome 的页面；找不到则取 README
+%>
+<%
+var welcome = null;
+site.pages.forEach(function (p) {
+  if (!welcome && (p.layout === 'welcome' || /README|welcome|欢迎/i.test(p.source || ''))) welcome = p;
+});
+%>
+<% if (welcome) { %>
+  <%- welcome.content %>
+<% } else { %>
+  <h1>欢迎</h1>
+  <p>这里是 <%= config.author %> 的笔记本，左侧（移动端在左上角）是我的笔记，持续更新...</p>
+<% } %>

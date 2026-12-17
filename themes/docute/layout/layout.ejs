@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><% if (page.title) { %><%= page.title %> | <% } %><%= config.title %></title>
+  <meta name="description" content="<%= config.description %>">
+  <link rel="stylesheet" href="<%= url_for('/css/docute.css') %>">
+  <link rel="stylesheet" href="<%= url_for('/css/layout.css') %>">
+  <link rel="stylesheet" href="<%= url_for('/css/noteserver-theme.css') %>">
+  <link rel="stylesheet" href="<%= url_for('/css/scroll.css') %>">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" class="layout-wide">
+    <!-- Header：对齐 noteServer 顶部栏 -->
+    <header class="Header">
+      <div class="Wrap header-wrap">
+        <a href="<%= url_for('/') %>" class="site-title brand"><%= config.title %></a>
+        <nav class="header-nav">
+          <% (theme.nav || []).forEach(function (item) { %>
+            <a href="<%= url_for(item.link) %>" class="<%= (item.link === '/' && is_home()) ? 'active' : '' %>"><%= item.title %></a>
+          <% }); %>
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="菜单">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar：Docute 目录树 -->
+    <aside class="Sidebar">
+      <div class="SidebarScroll">
+        <%- partial('_partial/sidebar', { sidebarTree: docuteSidebar() }) %>
+        <div class="ThemeToggler" id="theme-toggler" title="切换深色模式">
+          <span class="icon">☾</span><span class="dot"></span>
+        </div>
+      </div>
+    </aside>
+    <div class="SidebarMask" id="sidebar-mask" style="display:none"></div>
+
+    <!-- Main：内容区 -->
+    <main class="Main">
+      <div class="Wrap layout-wide">
+        <div class="Content">
+          <%- body %>
+          <% if (is_post()) { %>
+            <hr>
+            <div class="leancloud_visitors">
+              文章被点了 <span id="busuanzi_page_pv">加载中...</span> 次
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="<%= url_for('/js/main.js') %>"></script>
+  <!-- noteServer 原版动态线条背景：99 个粒子、黑色、透明度 0.5、位于内容下方 -->
+  <script src="<%= url_for('/js/line.js') %>" zIndex="-1" opacity="0.5" color="0,0,0" count="99"></script>
+  <% if (is_post()) { %>
+    <script src="<%= url_for('/js/busuanzi.min.js') %>" defer></script>
+  <% } %>
+</body>
+</html>

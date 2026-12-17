@@ -1,0 +1,7 @@
+<article class="post">
+  <h1><%= page.title %></h1>
+  <% if (page.date) { %>
+    <time class="post-date" datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD HH:mm') %></time>
+  <% } %>
+  <%- page.content %>
+</article>

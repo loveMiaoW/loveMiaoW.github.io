@@ -1,0 +1,31 @@
+<%#
+  递归渲染 Docute 风格侧边栏
+  参数: items - 目录树数组
+%>
+<%
+function renderItems(items, depth) {
+  var html = '';
+  items.forEach(function (item) {
+    var hasChildren = item.children && item.children.length;
+    if (hasChildren) {
+      html += '<div class="SidebarItem">';
+      html += '<div class="ItemTitle collapsable"><span class="arrow open"><svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.4 8.56L4.67 5M1.4 1.43L4.67 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span>' + item.title + '</span></div>';
+      html += '<div class="ItemChildren">' + renderItems(item.children, depth + 1) + '</div>';
+      html += '</div>';
+    } else {
+      html += '<div class="SidebarItem"><div class="ItemChild">';
+      html += '<a class="ItemChildLink' + (is_current(item.link) ? ' active' : '') + '" href="' + item.link + '">' + item.title + '</a>';
+      html += '</div></div>';
+    }
+  });
+  return html;
+}
+
+function is_current(link) {
+  if (!link) return false;
+  var p = decodeURIComponent(page.path || '');
+  var l = decodeURIComponent(link.replace(/^\//, ''));
+  return p === l || p === l.replace(/\/$/, '') || p.indexOf(l.replace(/\/$/, '') + '/') === 0;
+}
+%>
+<div class="SidebarItems"><%- renderItems(sidebarTree, 0) %></div>

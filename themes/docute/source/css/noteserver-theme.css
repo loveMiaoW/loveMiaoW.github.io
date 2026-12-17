@@ -1,0 +1,199 @@
+/* ==========================================================================
+   noteServer 主题覆盖层
+   在 Docute 原始样式基础上，显式定义变量并补回 noteServer 的自定义视觉
+   ========================================================================== */
+
+/* Docute 默认主题变量（由 JS 注入，这里静态声明） */
+:root {
+  --text-color: #36434d;
+  --link-color: #42b983;
+  --accent-color: #42b983;
+  --theme-color: #42b983;
+  --page-background: #fff;
+  --main-background: transparent;
+  --header-background: #fff;
+  --header-text-color: #36434d;
+  --sidebar-background: #fff;
+  --sidebar-link-color: #36434d;
+  --sidebar-link-active-color: #42b983;
+  --sidebar-link-arrow-color: #b8c2cc;
+  --sidebar-width: 260px;
+  --header-height: 60px;
+  --border-color: #e8eef2;
+  --code-background: #f8f8f8;
+  --block-quote-background: #f8f8f8;
+}
+
+/* Fira Code 字体（noteServer 强制全站使用） */
+@font-face {
+  font-family: 'Fira Code';
+  src: local('Fira Code'), local('FiraCode-Regular');
+  font-display: swap;
+}
+
+body,
+code,
+pre,
+.Content,
+.Sidebar,
+.Header {
+  font-family: 'Fira Code', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* noteServer 的动态 Canvas 背景（line.js 绘制，页面内容浮在其上方） */
+html {
+  background: #fff;
+}
+
+body {
+  background: transparent !important;
+}
+
+#app {
+  position: relative;
+  z-index: 0;
+}
+
+#app canvas,
+body > canvas {
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .Sidebar {
+    background-color: rgba(255, 255, 255, .2) !important;
+  }
+}
+
+.Main {
+  background-color: rgba(255, 255, 255, .2) !important;
+}
+
+*::selection {
+  color: #fff;
+  background-color: #257;
+}
+
+blockquote p {
+  word-wrap: break-word;
+  word-break: normal;
+}
+
+/* 顶部导航高亮（截图中的青色下划线） */
+.Header .header-nav a.active,
+.Header .header-nav .router-link-active {
+  color: #26a2d8;
+}
+
+.Header .header-nav a.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #26a2d8;
+  margin-top: 2px;
+}
+
+/* 侧边栏 dark 主题切换开关（noteServer 的月亮/星星按钮） */
+/* 隐藏目录分组前的折叠箭头，保留点击标题展开/收起 */
+.Sidebar .ItemTitle .arrow {
+  display: none;
+}
+
+.ThemeToggler {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 8px;
+  width: fit-content;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-color);
+  background: var(--header-background);
+}
+
+.ThemeToggler:hover {
+  border-color: var(--accent-color);
+}
+
+.ThemeToggler .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffca28;
+  box-shadow: 0 0 4px #ffca28;
+}
+
+/* 文章图片：完整显示、等比缩放，避免宽图溢出内容区 */
+.Content img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 16px auto;
+  box-sizing: border-box;
+}
+
+/* 文章发布日期 */
+.post-date {
+  display: block;
+  margin: -8px 0 24px;
+  font-size: .85rem;
+  color: var(--sidebar-link-arrow-color);
+}
+
+/* 文章访问统计条（截图底部青色条） */
+.leancloud_visitors {
+  padding: 5px 10px;
+  margin: 15px 0;
+  text-align: center;
+  background: rgba(0, 150, 136, .05);
+  border-radius: 5px;
+}
+
+.leancloud-visitors-count,
+#busuanzi_page_pv {
+  color: #009688;
+  font-style: normal;
+}
+
+/* 深色主题 */
+html.dark {
+  --text-color: #e0ded8;
+  --link-color: #e8563a;
+  --accent-color: #e8563a;
+  --theme-color: #e8563a;
+  --page-background: #121212;
+  --header-background: #121212;
+  --header-text-color: #e0ded8;
+  --sidebar-background: #121212;
+  --sidebar-link-color: #e0ded8;
+  --sidebar-link-active-color: #e8563a;
+  --border-color: #2a2a2a;
+  --code-background: #1e1e1e;
+  --block-quote-background: #1e1e1e;
+}
+
+html.dark {
+  background: #121212;
+}
+
+html.dark body {
+  background: transparent !important;
+}
+
+/* 深色底上保留原脚本的黑色线条不易察觉，仅降低亮度以维持原站效果 */
+html.dark body > canvas {
+  opacity: .18 !important;
+}
+
+html.dark .Main,
+html.dark .Sidebar {
+  background-color: rgba(18, 18, 18, .6) !important;
+}

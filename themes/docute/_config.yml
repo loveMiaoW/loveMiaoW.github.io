@@ -1,0 +1,12 @@
+# Docute 风格主题配置（对齐 noteServer 页面）
+title: LOVEMIAOW的笔记本
+# 顶部导航
+nav:
+  - title: 首页
+    link: /
+  - title: github
+    link: https://github.com/loveMiaoW
+# 侧边栏是否默认展开全部分组
+sidebar_collapse: true
+# 代码高亮语言
+highlight_languages: javascript java cpp python json bash php html css sql typescript go

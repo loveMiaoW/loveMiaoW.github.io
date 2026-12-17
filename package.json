@@ -1,0 +1,22 @@
+{
+  "name": "noteServer-hexo",
+  "version": "1.0.0",
+  "description": "noteServer (Docute) 笔记本的 Hexo 版本，页面外观保持一致",
+  "private": true,
+  "scripts": {
+    "start": "node hexo-run.js server",
+    "build": "node hexo-run.js generate",
+    "clean": "node hexo-run.js clean"
+  },
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-cli": "^4.3.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-server": "^3.0.0"
+  }
+}
