@@ -82,12 +82,12 @@ categories: ["随笔"]
 
 ```text
 2026
-├── 近几日的思考-穷极一生，我们应该追求什么
-├── 猫到中年
-└── 天堂旅行团
+├── 0922_近几日的思考-穷极一生，我们应该追求什么
+├── 0916_猫到中年
+└── 0911_天堂旅行团
 2025
-├── 你笑起来好丑
-└── 大学生见面会
+├── 0825_你笑起来好丑
+└── 0823_大学生见面会
 ```
 
 `categories` 仍会用于 Hexo 分类页，但不再决定侧边栏目录。
@@ -162,7 +162,7 @@ npm run build
 
 ## 4. 部署到 lovemiaow.github.io
 
-可复制执行的独立部署步骤见 [`DEPLOY.md`](DEPLOY.md)；如果使用 master 存源码、main 存构建页面，请使用 [`DEPLOY-ACTIONS.md`](DEPLOY-ACTIONS.md)，项目已提供自动部署工作流。
+日常修改文章、预览、提交和发布的完整教程见 [`DEPLOY-ACTIONS.md`](DEPLOY-ACTIONS.md)。本项目使用 GitHub Actions：master 存源码，main 存自动构建的页面，不要再手动复制 public。手动部署方式见 [`DEPLOY.md`](DEPLOY.md)，仅适用于不使用 Actions 的场景。
 
 目标地址：
 
@@ -238,13 +238,18 @@ https://lovemiaow.github.io/
 
 ## 5. 后续更新流程
 
-每次写完文章或修改主题，执行：
+每次写完文章或修改主题，先本地预览，再提交源码并推送 master：
 
 ```bash
+npm start
+# 检查后按 Ctrl+C
 npm run build
+git add .
+git commit -m "Update posts"
+git push origin master
 ```
 
-然后把新的 `public/` 内容同步到 `lovemiaow.github.io` 仓库并推送。
+GitHub Actions 会自动构建并将 `public/` 发布到 main，无需手工复制构建产物。
 
 标准流程：
 

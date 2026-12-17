@@ -9,6 +9,122 @@ main    → hexo build 后的 public/ 静态页面
 
 以后只需要推送 `master`，GitHub Actions 会自动构建并更新 `main`。
 
+## 日常更新速查
+
+推荐在仓库根目录操作，日常只需记住：
+
+```bash
+git pull origin master
+npm start
+# 修改文章并保存，浏览器预览无误后按 Ctrl+C 停止服务
+npm run build
+git add .
+git commit -m "Update posts"
+git push origin master
+```
+
+推送后打开 [Actions 页面](https://github.com/loveMiaoW/loveMiaoW.github.io/actions)，等待 `Deploy Hexo to GitHub Pages` 显示绿色对勾，再访问 https://lovemiaow.github.io/ 验证。
+
+### 第一次在新电脑上准备
+
+安装 Node.js 22 LTS，然后克隆源码：
+
+```bash
+git clone https://github.com/loveMiaoW/loveMiaoW.github.io.git lovemiaow-source
+cd lovemiaow-source
+git switch master
+npm ci
+```
+
+如果本机 HTTPS 推送报 `CRYPT_E_NO_REVOCATION_CHECK`，可临时改用 GitHub SSH 的 443 端口（需已配置 SSH 密钥）：
+
+```bash
+git -c core.sshCommand="ssh -p 443 -o StrictHostKeyChecking=accept-new" push git@ssh.github.com:loveMiaoW/loveMiaoW.github.io.git master:master
+```
+
+这只是本机 Git 传输问题，与 Actions 无关；推送成功后会照常自动部署。
+
+### 写一篇文章并上传（完整示例）
+
+1. 进入克隆的源码目录，确认在 `master` 分支，不要手动切换到 `main`。
+2. 新建文章（以下命令在本项目根目录执行）：
+
+   ```bash
+   node hexo-run.js new "我的新文章"
+   ```
+
+3. 在 `source/_posts/` 找到生成的 `.md` 文件，建议文件头写成：
+
+   ````markdown
+   ---
+   title: "我的新文章"
+   date: 2026-12-17 20:00:00
+   categories: ["随笔"]
+   ---
+
+   这里是正文，支持 **粗体**、*斜体*、~~删除线~~、引用和列表。
+
+   > 普通引用
+
+   > [!NOTE] 提示标题
+   > 这是 Obsidian 风格提示块。
+
+   ```js
+   console.log("Hello");
+   ```
+
+   | 项目 | 状态 |
+   | --- | --- |
+   | 写作 | 完成 |
+
+   - [x] 完成任务
+   - [ ] 待办事项
+
+   ![示例图片](/images/notes/my-image.png)
+   ````
+
+4. 图片放到 `source/images/notes/my-image.png`，正文写 `/images/notes/my-image.png`。不要使用 `C:/...` 本机路径。
+5. 本地检查：
+
+   ```bash
+   npm start
+   ```
+
+   打开 `http://localhost:4000`。访问统计提示本地 IP 被禁用是正常现象。
+6. 停止预览并检查正式构建：
+
+   ```bash
+   npm run build
+   ```
+
+7. 提交并推送：
+
+   ```bash
+   git status
+   git add .
+   git commit -m "Add my new post"
+   git push origin master
+   ```
+
+8. 在 Actions 页面等待部署完成，再访问正式网址。目录年份、文章顺序和 `MMDD_` 前缀由 front-matter 的 `date` 自动生成，不必手工改目录文件。
+
+### 修改已有文章
+
+直接编辑 `source/_posts/` 中对应的 `.md` 文件，保存后重复“本地预览 → 构建 → 提交 → 推送”即可。文件名不影响链接，不建议修改已发布文章的文件名，否则旧网址可能失效。
+
+### 修改首页、导航或外观
+
+- 首页：编辑 `source/welcome.md`
+- 导航：编辑 `themes/docute/_config.yml`
+- 配色、Markdown 样式：编辑 `themes/docute/source/css/noteserver-theme.css`
+- 页面布局：编辑 `themes/docute/layout/`
+
+不要编辑 `public/`，它会在每次构建时被重新生成。
+
+### 不安装环境，直接在 GitHub 网页上修改
+
+打开仓库 → 确认分支为 `master` → 进入 `source/_posts/` → 点击文章文件 → 铅笔图标 → 编辑 → `Commit changes`。这会触发 Actions，但网页方式不方便预览和添加图片，日常写作更推荐本地方式。
+
 ---
 
 ## 1. 确认 Actions 文件位于 master
