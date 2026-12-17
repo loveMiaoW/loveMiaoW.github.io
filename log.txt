@@ -27,3 +27,25 @@ Command: git rev-parse --show-toplevel
 C:/Users/myGamepp/Documents/loveMiaoW.github.io
 
 Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'publish.bat', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "move name pu.bat publish.bat"
+[master 535073d] move name pu.bat publish.bat
+ 2 files changed, 21 insertions(+)
+ rename pu.bat => publish.bat (100%)
+
+Command: git push
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+   87c16e8..535073d  master -> master
+[2026/12/17 周四 20:38:06.81] All commands completed successfully.
+
+========================================
+[2026/12/17 周四 20:43:25.87] Auto publish started.
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+Command: git -c core.sshCommand="ssh -p 443 -o BatchMode=yes -o StrictHostKeyChecking=accept-new" pull --ff-only origin master
+From https://github.com/loveMiaoW/loveMiaoW.github.io
+ * branch            master     -> FETCH_HEAD
+Already up to date.
+Command: git add .
