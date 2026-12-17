@@ -17,8 +17,17 @@ hexo.extend.helper.register('docuteSidebar', function () {
     }
 
     if (!groups[year]) groups[year] = [];
+    var monthDay = '';
+    if (post.date && typeof post.date.format === 'function') {
+      monthDay = post.date.format('MMDD');
+    } else if (post.date) {
+      var d = new Date(post.date);
+      monthDay = String(d.getMonth() + 1).padStart(2, '0') +
+        String(d.getDate()).padStart(2, '0');
+    }
+
     groups[year].push({
-      title: post.title,
+      title: (monthDay ? monthDay + '_' : '') + post.title,
       link: '/' + String(post.path || '').replace(/^\//, ''),
       isPost: true
     });

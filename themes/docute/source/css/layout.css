@@ -56,19 +56,32 @@
   padding-top: 0;
 }
 
-/* 左侧目录保留滚动能力，但隐藏滚动条 */
-.Sidebar,
-.SidebarScroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+/* 左侧目录独立彩色滚动条（正文仍使用 scroll.css 的全局滚动条） */
+.Sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #33a9dc transparent;
+  -ms-overflow-style: auto;
 }
-.Sidebar::-webkit-scrollbar,
-.SidebarScroll::-webkit-scrollbar {
-  display: none;
-  width: 0;
+.Sidebar::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+  height: 5px;
 }
-
-/* 原站 scroll.css 控制页面滚动条（正文滚动）；左侧目录已在上面单独隐藏 */
+.Sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.Sidebar::-webkit-scrollbar-thumb {
+  background: #33a9dc;
+  background-image: linear-gradient(#6ecd56, #33a9dc, #cb6196, #c16290);
+  border-radius: 2em;
+}
+.Sidebar::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(#6ecd56, #33a9dc, #cb6196, #c16290);
+  filter: brightness(1.15);
+}
+.Sidebar::-webkit-scrollbar-corner {
+  background: transparent;
+}
 
 /* Main */
 .Main {

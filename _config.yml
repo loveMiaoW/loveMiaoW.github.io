@@ -30,6 +30,11 @@ render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
+# Markdown 使用 GitHub Flavor Markdown，兼容 Obsidian 常用语法
+marked:
+  gfm: true
+  breaks: false
+
 highlight:
   enable: true
   line_number: true

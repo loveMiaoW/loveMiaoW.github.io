@@ -2,6 +2,27 @@
 (function () {
   'use strict';
 
+  /* 将 Obsidian 提示块标记转换为带标题的提示块，不改变原始 Markdown */
+  var calloutNames = {
+    NOTE: '笔记', TIP: '提示', IMPORTANT: '重要', WARNING: '注意',
+    CAUTION: '小心', DANGER: '危险', ERROR: '错误',
+    SUCCESS: '成功', QUESTION: '疑问', INFO: '信息', TODO: '待办'
+  };
+  document.querySelectorAll('.Content blockquote').forEach(function (quote) {
+    var first = quote.firstChild;
+    if (!first || first.nodeType !== 3) return;
+    var match = first.nodeValue.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|DANGER|ERROR|SUCCESS|QUESTION|INFO|TODO)\]([+-]?)\s*(.*)$/i);
+    if (!match) return;
+    var type = match[1].toLowerCase();
+    var titleText = (match[3] || '').trim() || calloutNames[match[1].toUpperCase()];
+    first.nodeValue = '';
+    quote.classList.add('callout', 'callout-' + type);
+    var title = document.createElement('div');
+    title.className = 'callout-title ' + type;
+    title.textContent = titleText;
+    quote.insertBefore(title, quote.firstChild);
+  });
+
   /* 目录项折叠：点击 ItemTitle 切换 open 状态 */
   document.querySelectorAll('.ItemTitle.collapsable').forEach(function (title) {
     title.addEventListener('click', function () {

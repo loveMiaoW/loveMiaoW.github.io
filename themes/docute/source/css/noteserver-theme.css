@@ -79,6 +79,125 @@ blockquote p {
   word-break: normal;
 }
 
+/* Markdown / Obsidian 常用格式：引用、代码、表格、列表、任务清单、脚注 */
+.Content blockquote {
+  margin: 1.2em 0;
+  padding: .2em 1em;
+  color: #6a737d;
+  border-left: 4px solid #42b983;
+  background: var(--block-quote-background);
+  border-radius: 0 5px 5px 0;
+}
+.Content blockquote > :first-child { margin-top: .8em; }
+.Content blockquote > :last-child { margin-bottom: .8em; }
+.Content blockquote blockquote { margin: .8em 0; }
+
+/* Obsidian 提示块：> [!NOTE] / > [!TIP] / > [!WARNING] 等 */
+.Content blockquote.callout { position: relative; padding-top: 2.2em; }
+.Content .callout-title {
+  position: absolute;
+  top: .45em;
+  left: 1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.Content blockquote.callout-note { border-left-color: #4493f8; }
+.Content blockquote.callout-tip { border-left-color: #42b983; }
+.Content blockquote.callout-important { border-left-color: #a86ff2; }
+.Content blockquote.callout-warning { border-left-color: #e0a23b; }
+.Content blockquote.callout-caution,
+.Content blockquote.callout-danger,
+.Content blockquote.callout-error { border-left-color: #e8563a; }
+.Content blockquote.callout-success,
+.Content blockquote.callout-question { border-left-color: #20b2aa; }
+.Content .callout-title.note { color: #4493f8; }
+.Content .callout-title.tip { color: #42b983; }
+.Content .callout-title.important { color: #a86ff2; }
+.Content .callout-title.warning { color: #c48619; }
+.Content .callout-title.caution,
+.Content .callout-title.danger,
+.Content .callout-title.error { color: #e8563a; }
+.Content .callout-title.success,
+.Content .callout-title.question { color: #168f89; }
+
+.Content pre {
+  margin: 1.2em 0;
+  padding: 16px;
+  overflow: auto;
+  line-height: 1.6;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--code-background);
+}
+.Content pre code {
+  padding: 0;
+  border: 0;
+  font-size: .9em;
+  white-space: pre;
+  background: transparent;
+}
+.Content :not(pre) > code {
+  padding: .15em .4em;
+  border-radius: 4px;
+  color: #c7254e;
+  background: rgba(220, 80, 120, .09);
+  font-size: .9em;
+}
+.Content figure.highlight { margin: 1.2em 0; overflow: hidden; border-radius: 6px; }
+.Content figure.highlight table { margin: 0; }
+.Content figure.highlight .gutter pre { margin: 0; border: 0; border-radius: 0; }
+.Content figure.highlight .code pre { margin: 0; border: 0; border-radius: 0; }
+.Content .highlight .line { display: block; min-height: 1.6em; }
+
+/* 表格可横向滚动，不撑破正文 */
+.Content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: .92em;
+}
+.Content th,
+.Content td {
+  padding: 8px 13px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+.Content th { font-weight: 600; background: var(--code-background); }
+.Content tr:nth-child(2n) td { background: rgba(66, 185, 131, .035); }
+
+.Content ul,
+.Content ol { padding-left: 1.7em; }
+.Content li { margin: .3em 0; }
+.Content li > p { margin: .3em 0; }
+.Content li.contains-task-list { list-style: none; margin-left: -1.4em; }
+.Content .task-list-item-checkbox {
+  margin: 0 .45em 0 0;
+  accent-color: #42b983;
+  vertical-align: middle;
+}
+.Content hr { height: 1px; margin: 2em 0; border: 0; background: var(--border-color); }
+.Content del { color: var(--sidebar-link-arrow-color); }
+.Content kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--code-background);
+  font-size: .85em;
+}
+.Content .footnotes { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid var(--border-color); font-size: .9em; }
+.Content .footnotes ol { padding-left: 1.5em; }
+.Content sup a { text-decoration: none; }
+
+html.dark blockquote { color: #aab2bb; }
+html.dark .Content :not(pre) > code { color: #ff8fab; background: rgba(255, 143, 171, .09); }
+html.dark .Content tr:nth-child(2n) td { background: rgba(255, 255, 255, .025); }
+
 /* 顶部导航高亮（截图中的青色下划线） */
 .Header .header-nav a.active,
 .Header .header-nav .router-link-active {
