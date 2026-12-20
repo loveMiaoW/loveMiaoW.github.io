@@ -91,3 +91,165 @@ Command: git rev-parse --show-toplevel
 C:/Users/myGamepp/Documents/loveMiaoW.github.io
 
 Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "修改文章命名格式"
+[master bb17ec7] 淇敼鏂囩珷鍛藉悕鏍煎紡
+ 48 files changed, 22 insertions(+)
+ rename "source/_posts/2020-11-23-20201123c\350\257\255\350\250\200\350\257\276\350\256\276.md" => "source/_posts/201123_C\350\257\255\350\250\200\350\257\276\350\256\276.md" (100%)
+ rename "source/_posts/2021-06-14-\351\253\230\345\205\211\346\227\266\345\210\273.md" => "source/_posts/210614_\344\273\200\344\271\210\346\230\257\351\253\230\345\205\211\346\227\266\345\210\273.md" (100%)
+ rename "source/_posts/2021-12-24-20211224java\350\256\276\350\256\241.md" => "source/_posts/211224_java\350\256\276\350\256\241.md" (100%)
+ rename "source/_posts/2021-12-24-20211224\346\225\260\346\215\256\347\273\223\346\236\204.md" => "source/_posts/211224_\346\225\260\346\215\256\347\273\223\346\236\204\345\256\236\351\252\214.md" (100%)
+ rename "source/_posts/2022-05-25-20220525UI\350\256\276\350\256\241.md" => "source/_posts/220525_UI\350\256\276\350\256\241.md" (100%)
+ rename "source/_posts/2022-09-18-20220918\346\225\260\345\255\246\345\273\272\346\250\241.md" => "source/_posts/220918_\346\225\260\345\255\246\345\273\272\346\250\241.md" (100%)
+ rename "source/_posts/2022-10-24-20221024stm32\350\256\276\350\256\241.md" => source/_posts/221024_STM32.md (100%)
+ rename "source/_posts/2022-11-01-20221101\347\247\221\346\212\200\350\256\272\346\226\207\345\206\231\344\275\234.md" => "source/_posts/221101_\347\247\221\346\212\200\350\256\272\346\226\207\345\206\231\344\275\234.md" (100%)
+ rename "source/_posts/2022-11-05-20221105\345\233\276\345\275\242\345\255\246\350\257\276\350\256\276.md" => "source/_posts/221105_\350\256\241\347\256\227\346\234\272\345\233\276\345\275\242\345\255\246.md" (100%)
+ rename "source/_posts/2022-12-01-20221201\346\225\260\346\215\256\350\256\276\350\256\241.md" => "source/_posts/221201_\346\225\260\346\215\256\345\272\223\350\256\276\350\256\241.md" (100%)
+ rename source/_posts/2023-03-01-230301.md => "source/_posts/230301_\344\270\200\345\217\252\345\260\217\347\214\253.md" (100%)
+ rename "source/_posts/2023-03-01-20230301\347\247\257\346\236\201\344\273\275\345\255\220.md" => "source/_posts/230301_\347\247\257\346\236\201\345\210\206\345\255\220.md" (100%)
+ rename source/_posts/2023-04-28-230428.md => "source/_posts/230428_\345\212\263\345\212\250\345\214\227\344\272\254\350\241\214.md" (100%)
+ rename source/_posts/2023-05-04-230504.md => "source/_posts/230504_\345\212\263\345\212\250\350\212\202\345\214\227\344\272\254\350\241\214.md" (100%)
+ rename "source/_posts/2023-05-17-\345\206\260\347\276\216\345\274\217.md" => "source/_posts/230517_\344\270\200\346\235\257\345\206\260\347\276\216\345\274\217.md" (100%)
+ rename "source/_posts/2023-06-09-20230609\350\275\257\344\273\266\345\267\245\347\250\213.md" => "source/_posts/230609_\350\275\257\344\273\266\345\267\245\347\250\213.md" (100%)
+ rename "source/_posts/2023-06-19-20230619\344\272\272\345\267\245\346\231\272\350\203\275\350\256\276\350\256\241.md" => "source/_posts/230619_\344\272\272\345\267\245\346\231\272\350\203\275\350\256\276\350\256\241.md" (100%)
+ rename source/_posts/2023-12-09-231209.md => "source/_posts/231209_\346\225\231\350\265\204\351\235\242\350\257\225.md" (100%)
+ rename "source/_posts/2023-12-11-9c++\345\237\272\347\241\200.md" => "source/_posts/231211_C++\345\237\272\347\241\200.md" (100%)
+ rename "source/_posts/2023-12-12-01C\345\237\272\347\241\200.md" => "source/_posts/231212_C\345\237\272\347\241\200.md" (100%)
+ rename "source/_posts/2023-12-12-9\345\237\272\346\234\254\346\246\202\345\277\265.md" => "source/_posts/231212_\345\237\272\346\234\254\346\246\202\345\277\265.md" (100%)
+ rename "source/_posts/2023-12-13-\345\274\200\345\217\221\350\247\204\350\214\203.md" => "source/_posts/231213_\345\274\200\345\217\221\350\247\204\350\214\203.md" (100%)
+ rename "source/_posts/2023-12-13-9\350\277\220\347\256\227\347\254\246.md" => "source/_posts/231213_\350\277\220\347\256\227\347\254\246.md" (100%)
+ rename "source/_posts/2023-12-27-20231227\346\257\225\344\270\232\350\256\276\350\256\241\351\200\211\351\242\230.md" => "source/_posts/231227_\346\257\225\344\270\232\350\256\276\350\256\241\351\200\211\351\242\230.md" (100%)
+ rename "source/_posts/2024-01-01-\351\253\230\350\200\203\345\222\214\346\261\202\350\201\214.md" => "source/_posts/240101_\351\253\230\350\200\203\345\222\214\346\261\202\350\201\214.md" (100%)
+ rename source/_posts/2024-01-08-240108.md => "source/_posts/240108_24\345\271\264.md" (100%)
+ rename source/_posts/2024-01-10-240110.md => "source/_posts/240110_\351\223\266\350\241\214\351\235\242\350\257\225.md" (100%)
+ rename source/_posts/2024-01-12-240112.md => "source/_posts/240112_\345\214\227\346\274\202.md" (100%)
+ rename "source/_posts/2024-01-22-9\346\216\222\345\272\217\347\256\227\346\263\225.md" => "source/_posts/240122_\346\216\222\345\272\217\347\256\227\346\263\225.md" (100%)
+ rename "source/_posts/2024-01-23-9\350\276\223\345\205\245\350\276\223\345\207\272.md" => "source/_posts/240123_\350\276\223\345\205\245\344\270\216\350\276\223\345\207\272.md" (100%)
+ rename source/_posts/2024-01-31-250131.md => "source/_posts/240131_24\345\271\264\350\277\207\345\271\264\350\256\260\345\275\225.md" (100%)
+ rename "source/_posts/2024-02-21-9\344\275\240\345\245\275\357\274\214C++\345\271\266\345\217\221\344\270\226\347\225\214.md" => "source/_posts/240221_\345\271\266\345\217\221\344\270\226\347\225\214.md" (100%)
+ rename source/_posts/2024-02-28-250228.md => "source/_posts/240228_25\345\271\264\346\226\260\345\271\264.md" (100%)
+ rename source/_posts/2024-03-02-240302.md => "source/_posts/240302_\346\235\202\350\256\260.md" (100%)
+ rename "source/_posts/2024-04-10-\350\264\252\345\251\252\347\232\204\345\244\232\345\267\264\350\203\272.md" => "source/_posts/240410_\350\264\252\345\251\252\347\232\204\345\244\232\345\267\264\350\203\272.md" (100%)
+ rename source/_posts/2024-05-06-240506.md => "source/_posts/240506_\346\200\273\347\273\223\346\261\207\350\201\232.md" (100%)
+ rename "source/_posts/2024-05-22-20240522\346\257\225\344\270\232\347\255\224\350\276\251.md" => "source/_posts/240522_\346\257\225\344\270\232\347\255\224\350\276\251.md" (100%)
+ rename source/_posts/2024-07-11-240711.md => "source/_posts/240711_\347\234\201\345\205\254\345\217\270\346\212\245\351\201\223.md" (100%)
+ rename source/_posts/2024-07-12-240712.md => "source/_posts/240712_\345\237\271\350\256\255\347\254\254\344\270\200\345\244\251.md" (100%)
+ rename source/_posts/2024-07-14-240714.md => "source/_posts/240714_\345\237\271\350\256\255\347\254\254\345\233\233\345\244\251.md" (100%)
+ rename "source/_posts/2025-08-23-20250823\345\244\247\345\255\246\347\224\237\350\247\201\351\235\242\344\274\232.md" => "source/_posts/250823_\345\244\247\345\255\246\347\224\237\350\247\201\351\235\242\344\274\232.md" (100%)
+ rename "source/_posts/2025-08-25-\344\275\240\347\254\221\350\265\267\346\235\245\345\245\275\344\270\221.md" => "source/_posts/250825_\344\275\240\347\254\221\350\265\267\346\235\245\345\245\275\344\270\221.md" (100%)
+ rename "source/_posts/2026-08-17-\346\261\237\350\256\251.md" => "source/_posts/260817_\346\261\237\350\256\251.md" (100%)
+ rename source/_posts/2026-08-26-260826.md => "source/_posts/260826_\346\236\201\347\256\200\345\267\245\344\275\234\346\263\225\345\210\231\351\232\217\347\254\224.md" (100%)
+ rename source/_posts/2026-09-11-260911.md => "source/_posts/260911_\345\244\251\345\240\202\346\227\205\350\241\214\345\233\242.md" (100%)
+ rename source/_posts/2026-09-16-260916.md => "source/_posts/260916_\347\214\253\345\210\260\344\270\255\345\271\264.md" (100%)
+ rename source/_posts/2026-09-22-260922.md => "source/_posts/260922_\350\277\221\345\207\240\346\227\245\347\232\204\346\200\235\350\200\203-\347\251\267\346\236\201\344\270\200\347\224\237\357\274\214\346\210\221\344\273\254\345\272\224\350\257\245\350\277\275\346\261\202\344\273\200\344\271\210.md" (100%)
+
+Command: git push
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+   e4ddae2..bb17ec7  master -> master
+[2026/12/17 周四 20:52:22.98] All commands completed successfully.
+
+========================================
+[2026/12/20 周日 20:28:10.57] Start publishing. Message: 26end
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "26end"
+[master 16353a5] 26end
+ 13 files changed, 241 insertions(+), 25 deletions(-)
+ create mode 100644 "source/_posts/260402_\345\245\275\346\204\237.md"
+ create mode 100644 "source/_posts/260811_\346\226\260\346\210\277\345\255\220\345\223\246.md"
+ create mode 100644 "source/_posts/261013_\345\215\227\345\214\227\345\244\232\346\255\247\350\267\257.md"
+ create mode 100644 "source/_posts/261220_\345\205\264\345\260\275\346\202\262\346\235\245\357\274\214\350\257\206\347\233\210\350\231\232\344\271\213\346\234\211\346\225\260"
+ create mode 100644 source/audio/chuyou.mp4
+ create mode 100644 source/images/notes/2026/11/01.png
+ create mode 100644 source/images/notes/2026/11/02.png
+ create mode 100644 source/images/notes/2026/11/03.png
+ create mode 100644 source/images/notes/2026/11/04.png
+
+Command: git push
+remote: error: Trace: fa15f8ddaeeba5e51fb689104d72ad6d2235ec9837884b9d1ac3164cd5189dda        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File source/audio/chuyou.mp4 is 119.99 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+ ! [remote rejected] master -> master (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/loveMiaoW/loveMiaoW.github.io.git'
+[2026/12/20 周日 20:28:40.05] Command failed. Remaining commands were skipped.
+
+========================================
+[2026/12/20 周日 20:28:49.36] Start publishing. Message: 26end
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "26end"
+[master 99954e7] 26end
+ 1 file changed, 33 insertions(+)
+
+Command: git push
+remote: error: Trace: ff6b1d546d7205f7e0ce3a0b0bdb1405372b3c071d45e26955ba5e84546a03ff        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File source/audio/chuyou.mp4 is 119.99 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+ ! [remote rejected] master -> master (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/loveMiaoW/loveMiaoW.github.io.git'
+[2026/12/20 周日 20:29:12.14] Command failed. Remaining commands were skipped.
+
+========================================
+[2026/12/20 周日 20:30:01.78] Start publishing. Message: 26end
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "26end"
+[master 26a657c] 26end
+ 1 file changed, 24 insertions(+)
+
+Command: git push
+remote: error: Trace: e87c5da05277546a291d8af79c9e20a43a060484909073003584eff0e9cd43da        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File source/audio/chuyou.mp4 is 119.99 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+ ! [remote rejected] master -> master (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/loveMiaoW/loveMiaoW.github.io.git'
+[2026/12/20 周日 20:30:23.66] Command failed. Remaining commands were skipped.
+
+========================================
+[2026/12/20 周日 20:35:59.34] Start publishing. Message: 26end
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .
+warning: in the working copy of 'log.txt', LF will be replaced by CRLF the next time Git touches it
+
+Command: git commit -m "26end"
+[master 198bf92] 26end
+ 2 files changed, 8 insertions(+)
+
+Command: git push
+remote: error: Trace: fb75b2af05864b19e9361dcc5713ecaf50270dd1a9a6b16d6c9c3c6290ac90d3        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File source/audio/chuyou.mp4 is 119.99 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/loveMiaoW/loveMiaoW.github.io.git
+ ! [remote rejected] master -> master (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/loveMiaoW/loveMiaoW.github.io.git'
+[2026/12/20 周日 20:36:27.68] Command failed. Remaining commands were skipped.

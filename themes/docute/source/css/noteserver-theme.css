@@ -92,33 +92,59 @@ blockquote p {
 .Content blockquote > :last-child { margin-bottom: .8em; }
 .Content blockquote blockquote { margin: .8em 0; }
 
-/* Obsidian 提示块：> [!NOTE] / > [!TIP] / > [!WARNING] 等 */
-.Content blockquote.callout { position: relative; padding-top: 2.2em; }
-.Content .callout-title {
-  position: absolute;
-  top: .45em;
-  left: 1em;
-  font-weight: 600;
-  line-height: 1.4;
+/* Obsidian 风格提示块：图标、标题、独立背景与左侧色条 */
+.Content blockquote.callout {
+  position: relative;
+  margin: 1.2em 0;
+  padding: 14px 18px 14px 46px;
+  border-left: 4px solid #42b983;
+  border-radius: 5px;
+  background: rgba(66, 185, 131, .08);
 }
-.Content blockquote.callout-note { border-left-color: #4493f8; }
-.Content blockquote.callout-tip { border-left-color: #42b983; }
-.Content blockquote.callout-important { border-left-color: #a86ff2; }
-.Content blockquote.callout-warning { border-left-color: #e0a23b; }
+.Content blockquote.callout > :first-child { margin-top: 0; }
+.Content blockquote.callout > :last-child { margin-bottom: 0; }
+.Content .callout-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.Content .callout-title::before {
+  position: absolute;
+  left: 16px;
+  font-weight: 400;
+}
+.Content blockquote.callout-note { border-left-color: #4493f8; background: rgba(68, 147, 248, .08); }
+.Content blockquote.callout-tip { border-left-color: #42b983; background: rgba(66, 185, 131, .08); }
+.Content blockquote.callout-important { border-left-color: #a86ff2; background: rgba(168, 111, 242, .08); }
+.Content blockquote.callout-warning { border-left-color: #e0a23b; background: rgba(224, 162, 59, .09); }
 .Content blockquote.callout-caution,
 .Content blockquote.callout-danger,
-.Content blockquote.callout-error { border-left-color: #e8563a; }
+.Content blockquote.callout-error { border-left-color: #e8563a; background: rgba(232, 86, 58, .08); }
 .Content blockquote.callout-success,
-.Content blockquote.callout-question { border-left-color: #20b2aa; }
-.Content .callout-title.note { color: #4493f8; }
-.Content .callout-title.tip { color: #42b983; }
-.Content .callout-title.important { color: #a86ff2; }
-.Content .callout-title.warning { color: #c48619; }
+.Content blockquote.callout-question { border-left-color: #20b2aa; background: rgba(32, 178, 170, .08); }
+.Content .callout-title.note { color: #3579d5; }
+.Content .callout-title.note::before { content: 'ⓘ'; }
+.Content .callout-title.tip { color: #309b70; }
+.Content .callout-title.tip::before { content: '💡'; }
+.Content .callout-title.important { color: #9255d8; }
+.Content .callout-title.important::before { content: '❗'; }
+.Content .callout-title.warning { color: #b47a13; }
+.Content .callout-title.warning::before { content: '⚠️'; }
+.Content .callout-title.caution::before,
+.Content .callout-title.danger::before,
+.Content .callout-title.error::before { content: '⛔'; }
+.Content .callout-title.success::before { content: '✅'; }
+.Content .callout-title.question::before { content: '❓'; }
+.Content .callout-title.info::before { content: 'ⓘ'; }
+.Content .callout-title.todo::before { content: '☑'; }
 .Content .callout-title.caution,
 .Content .callout-title.danger,
-.Content .callout-title.error { color: #e8563a; }
+.Content .callout-title.error { color: #d4482e; }
 .Content .callout-title.success,
 .Content .callout-title.question { color: #168f89; }
+html.dark .Content blockquote.callout { background: rgba(255, 255, 255, .045); }
+html.dark .Content .callout-title.tip { color: #62d3a3; }
+html.dark .Content .callout-title.note { color: #77afff; }
 
 .Content pre {
   margin: 1.2em 0;

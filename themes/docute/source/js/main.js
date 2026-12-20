@@ -9,14 +9,24 @@
     SUCCESS: '成功', QUESTION: '疑问', INFO: '信息', TODO: '待办'
   };
   document.querySelectorAll('.Content blockquote').forEach(function (quote) {
-    var first = quote.firstChild;
-    if (!first || first.nodeType !== 3) return;
-    var match = first.nodeValue.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|DANGER|ERROR|SUCCESS|QUESTION|INFO|TODO)\]([+-]?)\s*(.*)$/i);
+    var first = quote.firstElementChild;
+    if (!first) return;
+    var node = first.firstChild;
+    var match = null;
+    while (node) {
+      if (node.nodeType === 3) {
+        match = node.nodeValue.match(/^(\s*)\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|DANGER|ERROR|SUCCESS|QUESTION|INFO|TODO)\]([+-]?)[ \t]*([^\n\r]*)/i);
+        if (match) break;
+      }
+      node = node.nextSibling;
+    }
     if (!match) return;
-    var type = match[1].toLowerCase();
-    var titleText = (match[3] || '').trim() || calloutNames[match[1].toUpperCase()];
-    first.nodeValue = '';
+    var type = match[2].toLowerCase();
+    var titleText = match[4].trim() || calloutNames[match[2].toUpperCase()];
+    node.nodeValue = node.nodeValue.slice(match[0].length);
+    if (first.textContent.trim() === '') first.remove();
     quote.classList.add('callout', 'callout-' + type);
+    if (match[3]) quote.setAttribute('data-fold', match[3]);
     var title = document.createElement('div');
     title.className = 'callout-title ' + type;
     title.textContent = titleText;
