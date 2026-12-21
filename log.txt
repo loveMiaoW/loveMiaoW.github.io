@@ -253,3 +253,11 @@ To https://github.com/loveMiaoW/loveMiaoW.github.io.git
  ! [remote rejected] master -> master (pre-receive hook declined)
 error: failed to push some refs to 'https://github.com/loveMiaoW/loveMiaoW.github.io.git'
 [2026/12/20 周日 20:36:27.68] Command failed. Remaining commands were skipped.
+
+========================================
+[2026/12/21 周一 21:13:55.54] Start publishing. Message: Publish post from blog admin
+
+Command: git rev-parse --show-toplevel
+C:/Users/myGamepp/Documents/loveMiaoW.github.io
+
+Command: git add .

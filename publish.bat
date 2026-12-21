@@ -18,11 +18,8 @@ if "%~1"=="" (
 )
 
 rem Support both quoted and unquoted multi-word messages.
-if "%1"=="%~1" (
-    set "MESSAGE=%*"
-) else (
-    set "MESSAGE=%~1"
-)
+set "MESSAGE=%*"
+set "MESSAGE=%MESSAGE:"=%"
 
 echo.>>"%LOG%"
 echo ========================================>>"%LOG%"
