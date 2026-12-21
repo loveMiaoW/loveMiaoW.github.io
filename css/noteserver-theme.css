@@ -1,0 +1,344 @@
+/* ==========================================================================
+   noteServer 主题覆盖层
+   在 Docute 原始样式基础上，显式定义变量并补回 noteServer 的自定义视觉
+   ========================================================================== */
+
+/* Docute 默认主题变量（由 JS 注入，这里静态声明） */
+:root {
+  --text-color: #36434d;
+  --link-color: #42b983;
+  --accent-color: #42b983;
+  --theme-color: #42b983;
+  --page-background: #fff;
+  --main-background: transparent;
+  --header-background: #fff;
+  --header-text-color: #36434d;
+  --sidebar-background: #fff;
+  --sidebar-link-color: #36434d;
+  --sidebar-link-active-color: #42b983;
+  --sidebar-link-arrow-color: #b8c2cc;
+  --sidebar-width: 260px;
+  --header-height: 60px;
+  --border-color: #e8eef2;
+  --code-background: #f8f8f8;
+  --block-quote-background: #f8f8f8;
+}
+
+/* Fira Code 字体（noteServer 强制全站使用） */
+@font-face {
+  font-family: 'Fira Code';
+  src: local('Fira Code'), local('FiraCode-Regular');
+  font-display: swap;
+}
+
+body,
+code,
+pre,
+.Content,
+.Sidebar,
+.Header {
+  font-family: 'Fira Code', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* noteServer 的动态 Canvas 背景（line.js 绘制，页面内容浮在其上方） */
+html {
+  background: #fff;
+}
+
+body {
+  background: transparent !important;
+}
+
+#app {
+  position: relative;
+  z-index: 0;
+}
+
+#app canvas,
+body > canvas {
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .Sidebar {
+    background-color: rgba(255, 255, 255, .2) !important;
+  }
+}
+
+.Main {
+  background-color: rgba(255, 255, 255, .2) !important;
+}
+
+*::selection {
+  color: #fff;
+  background-color: #257;
+}
+
+blockquote p {
+  word-wrap: break-word;
+  word-break: normal;
+}
+
+/* Markdown / Obsidian 常用格式：引用、代码、表格、列表、任务清单、脚注 */
+.Content blockquote {
+  margin: 1.2em 0;
+  padding: .2em 1em;
+  color: #6a737d;
+  border-left: 4px solid #42b983;
+  background: var(--block-quote-background);
+  border-radius: 0 5px 5px 0;
+}
+.Content blockquote > :first-child { margin-top: .8em; }
+.Content blockquote > :last-child { margin-bottom: .8em; }
+.Content blockquote blockquote { margin: .8em 0; }
+
+/* Obsidian 风格提示块：图标、标题、独立背景与左侧色条 */
+.Content blockquote.callout {
+  position: relative;
+  margin: 1.2em 0;
+  padding: 14px 18px 14px 46px;
+  border-left: 4px solid #42b983;
+  border-radius: 5px;
+  background: rgba(66, 185, 131, .08);
+}
+.Content blockquote.callout > :first-child { margin-top: 0; }
+.Content blockquote.callout > :last-child { margin-bottom: 0; }
+.Content .callout-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.Content .callout-title::before {
+  position: absolute;
+  left: 16px;
+  font-weight: 400;
+}
+.Content blockquote.callout-note { border-left-color: #4493f8; background: rgba(68, 147, 248, .08); }
+.Content blockquote.callout-tip { border-left-color: #42b983; background: rgba(66, 185, 131, .08); }
+.Content blockquote.callout-important { border-left-color: #a86ff2; background: rgba(168, 111, 242, .08); }
+.Content blockquote.callout-warning { border-left-color: #e0a23b; background: rgba(224, 162, 59, .09); }
+.Content blockquote.callout-caution,
+.Content blockquote.callout-danger,
+.Content blockquote.callout-error { border-left-color: #e8563a; background: rgba(232, 86, 58, .08); }
+.Content blockquote.callout-success,
+.Content blockquote.callout-question { border-left-color: #20b2aa; background: rgba(32, 178, 170, .08); }
+.Content .callout-title.note { color: #3579d5; }
+.Content .callout-title.note::before { content: 'ⓘ'; }
+.Content .callout-title.tip { color: #309b70; }
+.Content .callout-title.tip::before { content: '💡'; }
+.Content .callout-title.important { color: #9255d8; }
+.Content .callout-title.important::before { content: '❗'; }
+.Content .callout-title.warning { color: #b47a13; }
+.Content .callout-title.warning::before { content: '⚠️'; }
+.Content .callout-title.caution::before,
+.Content .callout-title.danger::before,
+.Content .callout-title.error::before { content: '⛔'; }
+.Content .callout-title.success::before { content: '✅'; }
+.Content .callout-title.question::before { content: '❓'; }
+.Content .callout-title.info::before { content: 'ⓘ'; }
+.Content .callout-title.todo::before { content: '☑'; }
+.Content .callout-title.caution,
+.Content .callout-title.danger,
+.Content .callout-title.error { color: #d4482e; }
+.Content .callout-title.success,
+.Content .callout-title.question { color: #168f89; }
+html.dark .Content blockquote.callout { background: rgba(255, 255, 255, .045); }
+html.dark .Content .callout-title.tip { color: #62d3a3; }
+html.dark .Content .callout-title.note { color: #77afff; }
+
+.Content pre {
+  margin: 1.2em 0;
+  padding: 16px;
+  overflow: auto;
+  line-height: 1.6;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--code-background);
+}
+.Content pre code {
+  padding: 0;
+  border: 0;
+  font-size: .9em;
+  white-space: pre;
+  background: transparent;
+}
+.Content :not(pre) > code {
+  padding: .15em .4em;
+  border-radius: 4px;
+  color: #c7254e;
+  background: rgba(220, 80, 120, .09);
+  font-size: .9em;
+}
+.Content figure.highlight { margin: 1.2em 0; overflow: hidden; border-radius: 6px; }
+.Content figure.highlight table { margin: 0; }
+.Content figure.highlight .gutter pre { margin: 0; border: 0; border-radius: 0; }
+.Content figure.highlight .code pre { margin: 0; border: 0; border-radius: 0; }
+.Content .highlight .line { display: block; min-height: 1.6em; }
+
+/* 表格可横向滚动，不撑破正文 */
+.Content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: .92em;
+}
+.Content th,
+.Content td {
+  padding: 8px 13px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+.Content th { font-weight: 600; background: var(--code-background); }
+.Content tr:nth-child(2n) td { background: rgba(66, 185, 131, .035); }
+
+.Content ul,
+.Content ol { padding-left: 1.7em; }
+.Content li { margin: .3em 0; }
+.Content li > p { margin: .3em 0; }
+.Content li.contains-task-list { list-style: none; margin-left: -1.4em; }
+.Content .task-list-item-checkbox {
+  margin: 0 .45em 0 0;
+  accent-color: #42b983;
+  vertical-align: middle;
+}
+.Content hr { height: 1px; margin: 2em 0; border: 0; background: var(--border-color); }
+.Content del { color: var(--sidebar-link-arrow-color); }
+.Content kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--code-background);
+  font-size: .85em;
+}
+.Content .footnotes { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid var(--border-color); font-size: .9em; }
+.Content .footnotes ol { padding-left: 1.5em; }
+.Content sup a { text-decoration: none; }
+
+html.dark blockquote { color: #aab2bb; }
+html.dark .Content :not(pre) > code { color: #ff8fab; background: rgba(255, 143, 171, .09); }
+html.dark .Content tr:nth-child(2n) td { background: rgba(255, 255, 255, .025); }
+
+/* 顶部导航高亮（截图中的青色下划线） */
+.Header .header-nav a.active,
+.Header .header-nav .router-link-active {
+  color: #26a2d8;
+}
+
+.Header .header-nav a.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #26a2d8;
+  margin-top: 2px;
+}
+
+/* 侧边栏 dark 主题切换开关（noteServer 的月亮/星星按钮） */
+/* 隐藏目录分组前的折叠箭头，保留点击标题展开/收起 */
+.Sidebar .ItemTitle .arrow {
+  display: none;
+}
+
+.ThemeToggler {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 8px;
+  width: fit-content;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-color);
+  background: var(--header-background);
+}
+
+.ThemeToggler:hover {
+  border-color: var(--accent-color);
+}
+
+.ThemeToggler .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffca28;
+  box-shadow: 0 0 4px #ffca28;
+}
+
+/* 文章图片：完整显示、等比缩放，避免宽图溢出内容区 */
+.Content img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 16px auto;
+  box-sizing: border-box;
+}
+
+/* 文章发布日期 */
+.post-date {
+  display: block;
+  margin: -8px 0 24px;
+  font-size: .85rem;
+  color: var(--sidebar-link-arrow-color);
+}
+
+/* 文章访问统计条（截图底部青色条） */
+.leancloud_visitors {
+  padding: 5px 10px;
+  margin: 15px 0;
+  text-align: center;
+  background: rgba(0, 150, 136, .05);
+  border-radius: 5px;
+}
+
+.leancloud-visitors-count,
+#busuanzi_page_pv {
+  color: #009688;
+  font-style: normal;
+}
+
+/* 深色主题 */
+html.dark {
+  --text-color: #e0ded8;
+  --link-color: #e8563a;
+  --accent-color: #e8563a;
+  --theme-color: #e8563a;
+  --page-background: #121212;
+  --header-background: #121212;
+  --header-text-color: #e0ded8;
+  --sidebar-background: #121212;
+  --sidebar-link-color: #e0ded8;
+  --sidebar-link-active-color: #e8563a;
+  --border-color: #2a2a2a;
+  --code-background: #1e1e1e;
+  --block-quote-background: #1e1e1e;
+}
+
+html.dark {
+  background: #121212;
+}
+
+html.dark body {
+  background: transparent !important;
+}
+
+/* 深色底上保留原脚本的黑色线条不易察觉，仅降低亮度以维持原站效果 */
+html.dark body > canvas {
+  opacity: .18 !important;
+}
+
+html.dark .Main,
+html.dark .Sidebar {
+  background-color: rgba(18, 18, 18, .6) !important;
+}

@@ -1,0 +1,138 @@
+/* 主题布局补丁：让自定义 DOM 复用 Docute 的类名视觉 */
+
+/* Header */
+.Header {
+  height: var(--header-height);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 33;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--header-background);
+  color: var(--header-text-color);
+}
+.header-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  max-width: none;
+}
+.site-title.brand {
+  font-weight: 400;
+  margin: 0 25px 0 0;
+  font-size: 16px;
+  color: var(--header-text-color);
+}
+.header-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.header-nav a {
+  font-size: 14px;
+  color: var(--header-text-color);
+  padding-bottom: 2px;
+}
+
+/* Sidebar 布局补丁 */
+.Sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-background);
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  z-index: 9;
+  overflow-y: auto;
+  padding: 40px 0 30px;
+  word-break: break-word;
+}
+.SidebarScroll {
+  min-height: 100%;
+}
+.Sidebar .SidebarItems {
+  padding-top: 0;
+}
+
+/* 左侧目录独立彩色滚动条（正文仍使用 scroll.css 的全局滚动条） */
+.Sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #33a9dc transparent;
+  -ms-overflow-style: auto;
+}
+.Sidebar::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+  height: 5px;
+}
+.Sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.Sidebar::-webkit-scrollbar-thumb {
+  background: #33a9dc;
+  background-image: linear-gradient(#6ecd56, #33a9dc, #cb6196, #c16290);
+  border-radius: 2em;
+}
+.Sidebar::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(#6ecd56, #33a9dc, #cb6196, #c16290);
+  filter: brightness(1.15);
+}
+.Sidebar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Main */
+.Main {
+  padding-left: var(--sidebar-width);
+  padding-top: calc(var(--header-height) + 40px);
+  padding-bottom: 2rem;
+  min-height: 100vh;
+}
+.Content {
+  padding: 0 20px 0 80px;
+  max-width: 900px;
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .Sidebar {
+    left: 0;
+    transform: translateX(-100%);
+    width: 80%;
+    transition: transform .5s cubic-bezier(.5, .32, .01, 1);
+    padding: 30px 0;
+    border-right: 1px solid var(--border-color);
+  }
+  .Sidebar.isShown {
+    transform: translateX(0);
+  }
+  .Main {
+    padding-left: 0;
+    padding-top: calc(var(--header-height) + 20px);
+  }
+  .Content {
+    padding: 0 20px;
+  }
+  .header-wrap {
+    padding: 0 16px;
+  }
+  .header-nav {
+    gap: 14px;
+  }
+  .mobile-menu-btn {
+    display: flex;
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--header-text-color);
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
